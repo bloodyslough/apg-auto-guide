@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автомобиль под заказ · Справочник APG и APD</title>
+<meta name="color-scheme" content="light">
+<style>
+*{box-sizing:border-box}html{--ink:#172730;--muted:#50606d;--accent:#006852;--line:#d7dfdc;--paper:#fcfcfa;--mint:#ecf5f0;color:var(--ink);background:var(--paper);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}body,h1,h2,h3,p{margin:0}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,.action{font-size:.92rem;font-weight:600;background:white;border:1px solid #c9d4d0;border-radius:8px;padding:.56em .95em;text-decoration:none;line-height:1.45}button:hover,.action:hover{background:#e8f4ed}.primary{background:#006852;color:white;border:1px solid #006852}.primary:hover{background:#00523e}input,select{border:1px solid #becdc7;border-radius:6px;padding:.55em;background:white;min-width:0;width:100%}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #34ad90;outline-offset:2px}input[aria-invalid=true]{border:2px solid #a93c19;background:#fff2ed}header{background:#152930;color:white}.top{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;gap:12px}.brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:white}.brand b{font-size:20px;letter-spacing:.025em;white-space:nowrap}.brand i{font-weight:400;font-style:normal;color:#81d1b5}.brand span{border-left:1px solid #73868b;padding-left:16px;font-size:13px;font-weight:500;line-height:1.4;color:#ebf0ec}.top button{background:transparent;color:white;border-color:#587177}
+.shell{max-width:1320px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:clamp(34px,6vw,90px);padding:40px 4vw 100px}nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 45px);overflow:auto;font-size:14px}nav a{display:flex;align-items:center;text-decoration:none;color:#344a52;padding:8px 10px;gap:10px;border-radius:6px}nav a span{color:#667974;font:12px ui-monospace,monospace;font-variant-numeric:tabular-nums}nav a:hover,nav a.active{background:#e2eee8;color:#045f4c}nav a.active{font-weight:700}nav p,.over{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--accent)}nav p{margin:21px 10px 6px;padding-top:16px;border-top:1px solid var(--line);color:#55696b}nav p:first-child{margin-top:0;padding-top:0;border:0}
+main{width:100%;min-width:0;max-width:870px}article:not(.on){display:none}h1{font-size:clamp(32px,3.8vw,54px);max-width:850px;line-height:1.07;letter-spacing:-.043em;margin:15px 0 25px;text-wrap:balance}h2{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.028em;line-height:1.23;margin:38px 0 14px;text-wrap:balance}h3{font-size:19px;line-height:1.2;margin:26px 0 12px}p,ul,ol{margin-bottom:16px}article>p,article>ul,article>ol{max-width:77ch}li{margin:9px 0}ul,ol{padding-left:22px}li::marker{font-weight:700;color:var(--accent)}blockquote{margin:18px 0;padding:19px 24px;border-left:3px solid var(--accent);background:var(--mint)}blockquote p:last-child{margin-bottom:0}table{width:100%;border-spacing:0;border-collapse:collapse;font-size:15px;margin:12px 0 22px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf1ef;font-weight:600}tr:last-child td{border-bottom:1px solid #bdcbc6}code{font: .92em ui-monospace,monospace;overflow-wrap:anywhere}#home>p:nth-of-type(1){color:#536970;font-size:14px}#home>p:nth-of-type(2){font-size:1.19rem;line-height:1.5}#home table td:first-child{width:44%}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}.over{display:flex;gap:14px;align-items:center}.over:before{content:"";height:2px;width:32px;background:#008064}
+.result{border-radius:11px;background:#16323a;color:white;padding:20px 23px;margin:20px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.result strong{display:block;color:#9be2c8;font-size:21px;line-height:1.3;margin-bottom:5px}.muted{color:var(--muted);font-size:.9rem}.small{color:var(--muted);font-size:14px;padding-top:16px;border-top:1px solid var(--line);margin-top:38px}.twin{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{border:1px solid var(--line);border-radius:12px;padding:17px;background:#fff}.box h2{margin:0 0 15px;font-size:22px}.field{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.field label,.amount{display:block;font-weight:600;font-size:14px}.field input,.field select,.amount input{margin-top:7px;font-size:16px}.field input:disabled{display:none}.planrow{display:grid;gap:9px;grid-template-columns:1fr .9fr auto auto;align-items:center;margin:10px 0}.planrow button{padding:9px 12px}.planrow label{font-size:14px}.planrow input[type=checkbox],li input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);margin:0 6px 0 0;vertical-align:middle;cursor:pointer}#handover ul{padding:0;list-style:none}#handover li{padding:9px 0;border-bottom:1px solid var(--line)}#handover li label{display:flex;align-items:flex-start;cursor:pointer;gap:9px}#handover li input{margin-top:4px;flex-shrink:0}#handover li:has(:checked){color:var(--accent)}#chapter{display:none}.amount{max-width:440px}.pill{font-size:14px;font-weight:600;padding:12px 17px;border-radius:8px;background:var(--mint);color:var(--accent)}.warn{color:#903015;background:#fbecdf}.next{display:flex;justify-content:space-between;align-items:center;margin-top:35px;font-size:14px;border-top:1px solid var(--line);padding-top:18px;gap:12px}.next a:last-child{text-align:right}
+@media(max-width:940px){.shell{grid-template-columns:1fr;padding-top:20px;gap:25px}nav{display:none}#chapter{display:block}main{max-width:none}.brand span{display:none}}
+@media(max-width:610px){.brand b{font-size:17px}.top{padding:13px 5vw}.shell{padding:18px 5vw 64px}h1{font-size:33px}h2{font-size:24px}.twin{grid-template-columns:1fr}.planrow{grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:10px 0}.planrow input[type=text]{grid-column:span 2}.actions>*{flex:1 1 auto;text-align:center}table{font-size:14px;line-height:1.38}th,td{padding:10px 5px;hyphens:auto;overflow-wrap:anywhere}.top button{font-size:13px}#business tr>*:first-child{width:26%}.result{padding:16px}.box{padding:14px}.next{flex-wrap:wrap}}
+@media print{@page{margin:14mm}body{font-size:10pt;background:white}header,nav,#chapter,.actions,.next,button,.small{display:none!important}.shell{display:block;padding:0}main{max-width:none}h1{font-size:23pt}h2{font-size:15pt;margin:17px 0 8px}article p{margin-bottom:8px}li,.field,tr,.planrow,.result{break-inside:avoid}h2,h3{break-after:avoid}.result,.result strong{color:#132126;background:white}.result{border:1px solid #333}.twin{grid-template-columns:1fr 1fr}.field{margin-top:4px;padding-top:5px}input,select,.field select,.field input{font-size:10pt;padding:2px}tr td,th{font-size:10pt}.box{padding:8px}#handover li{padding:4px;margin:2px 0}}
+</style></head>
+<body>
+<header><div class="top"><a href="#home" class="brand"><b>APG <i>×</i> APD</b><span>Авто Премиум Групп<br>Авто Премиум Детейлинг</span></a><button type="button" onclick="window.print()">Печать / PDF</button></div></header>
+<div class="shell"><nav aria-label="Оглавление"><p>Справочник</p><a href="#home"><span>00</span>Обзор</a><a href="#order"><span>01</span>Заказ автомобиля</a><a href="#purchase"><span>02</span>Безопасная покупка</a><a href="#online"><span>03</span>Онлайн-показ</a><a href="#eco"><span>04</span>До 160 л. с.</a><a href="#business"><span>05</span>Лизинг</a><a href="#detail"><span>06</span>Детейлинг</a><a href="#projects"><span>07</span>Восемь автомобилей</a><a href="#handover"><span>08</span>Приёмка</a><a href="#contacts"><span>09</span>Контакты</a><p>Инструменты</p><a href="#compare"><span>↗</span>Сравнение смет</a><a href="#plan"><span>↗</span>График платежей</a><p>О проекте</p><a href="#feedback"><span>·</span>Предложить правку</a></nav>
+<select id="chapter" aria-label="Перейти к разделу"><optgroup label="Справочник"><option value="home">Обзор</option><option value="order">Заказ автомобиля</option><option value="purchase">Безопасная покупка</option><option value="online">Онлайн-показ</option><option value="eco">До 160 л. с.</option><option value="business">Лизинг</option><option value="detail">Детейлинг</option><option value="projects">Восемь автомобилей</option><option value="handover">Приёмка</option><option value="contacts">Контакты</option></optgroup><optgroup label="Инструменты"><option value="compare">Сравнение смет</option><option value="plan">График платежей</option></optgroup><optgroup label="О проекте"><option value="feedback">Предложить правку</option></optgroup></select>
+<main>
+<article id="home"><div class="over">Справочник покупателя</div><h1>Автомобиль под заказ. От выбора до выдачи</h1>
+<p><strong>Авто Премиум Групп × Авто Премиум Детейлинг</strong> · Москва · Справочник покупателя</p>
+<p>Вы сравниваете два Chevrolet Tahoe в комплектации High Country. В первом предложении цена выше, зато в неё входят второй комплект колёс и доставка до вашего города. Во втором машину нужно забрать в Москве. Как понять, какой вариант выгоднее вам?</p>
+<p>Мы собрали вопросы, которые стоит задать до покупки, и показали на реальных автомобилях, как согласовать подготовку к выдаче. Справочником можно пользоваться с любым поставщиком.</p>
+<div class="actions"><a class="action primary" href="#compare">Сравнить сметы</a><a class="action" href="#plan">График платежей</a><a class="action" href="#handover">Проверить при выдаче</a></div><h2>Можно ли платить за автомобиль поэтапно?</h2>
+<p><strong>Да.</strong> В программе Авто Премиум Групп <a href="https://autopremiumgroup.ru/landings/nadejnaya-pokupka/" target="_blank" rel="noopener noreferrer">«Безопасная покупка»</a> сначала заключаем договор поиска. Залог на этом этапе — <strong>100 000 ₽</strong>. Если мы не нашли подходящую машину, возвращаем залог.</p>
+<p>Когда вы подтвердили конкретный автомобиль, заключаем договор поставки. Можно <strong>платить частями по согласованному графику</strong>. Так вы заранее знаете, к какому моменту нужно подготовить каждую сумму. Второй вариант — оплатить 100% сразу с фиксацией курса.</p>
+<p><a href="#purchase">Как договориться о графике и проверить итоговую цену</a></p>
+<h2>На каком вы этапе?</h2>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Что пригодится</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Выбрать между наличием и заказом</td>
+<td><a href="#order">Запрос на подбор и сравнение комплектаций</a></td>
+</tr>
+<tr>
+<td>Проверить условия до первого платежа</td>
+<td><a href="#purchase">Как устроена «Безопасная покупка»</a></td>
+</tr>
+<tr>
+<td>Купить машину из другого города</td>
+<td><a href="#online">Сценарий онлайн-показа и доставки</a></td>
+</tr>
+<tr>
+<td>Найти автомобиль до 160 л. с.</td>
+<td><a href="#eco">Примеры версий и вопросы по расчёту</a></td>
+</tr>
+<tr>
+<td>Купить на компанию</td>
+<td><a href="#business">Как сопоставить покупку с НДС и лизинг</a></td>
+</tr>
+<tr>
+<td>Защитить кузов и дооснастить автомобиль</td>
+<td><a href="#detail">Как составить заказ на детейлинг</a></td>
+</tr>
+<tr>
+<td>Посмотреть, как это сделали на конкретной машине</td>
+<td><a href="#projects">Восемь моделей с фотографиями на сайтах команд</a></td>
+</tr>
+<tr>
+<td>Забрать автомобиль</td>
+<td><a href="#handover">Два чек-листа для приёмки</a></td>
+</tr>
+</tbody></table>
+<h2>Что можно решить ещё до выдачи</h2>
+<p>У семиместного <strong>Cadillac Escalade Sport Platinum ESV</strong> цвета Deep Sea Metallic сохранили заводской цвет и изменили фактуру кузова матовым полиуретаном. Для панорамной крыши и оптики выбрали глянец. К зиме подготовили кованые диски R22 с шинами Michelin и датчиками давления. По одной строке «полная оклейка» такую работу не согласовать.</p>
+<p><a href="https://autopremiumgroup.ru/istoriya-prodazh/cadillac-escalade-sport-platinum-esv-2025-995/" target="_blank" rel="noopener noreferrer">Комплектация проданного Cadillac</a> · <a href="https://apd.moscow/portfolio/cadillac-escalade-sport-platinum-esv/" target="_blank" rel="noopener noreferrer">Фотографии и состав работ</a></p>
+<h2>Кто подготовил справочник</h2>
+<p><a href="https://autopremiumgroup.ru/" target="_blank" rel="noopener noreferrer"><strong>Авто Премиум Групп</strong></a> (Auto Premium Group, APG) с 2008 года занимается поставками автомобилей. Сегодня мы подбираем и привозим машины из США, Канады, Европы, Южной Кореи и Китая. Особенно хорошо знаем американские пикапы, внедорожники и спорткары. Работаем с автомобилями в наличии и под заказ. Берём на себя покупку у дилера, перевозку, таможенное оформление и подготовку к передаче владельцу.</p>
+<p><a href="https://apd.moscow/" target="_blank" rel="noopener noreferrer"><strong>Авто Премиум Детейлинг</strong></a> (Auto Premium Detailing, APD) — направление Авто Премиум Групп. В московском центре площадью 500 м² занимаемся защитой, восстановлением и дооснащением премиальных автомобилей. Одно из основных направлений — американские машины. Можно подготовить автомобиль к первой выдаче или приехать на своей машине.</p>
+<p><a href="#contacts">О командах, контактах и въезде на парковку</a> · <a href="#feedback">Как предложить уточнение</a></p>
+<p>Материалы сверены с открытыми страницами компаний 17 декабря 2026 года. История продаж показывает уже переданные автомобили. Актуальные условия конкретного заказа определяют предложение и договор.</p>
+</article>
+<article id="order"><div class="over">Справочник · 01</div><h1>Как заказать автомобиль под свои задачи</h1>
+<p>Начните с того, что трудно изменить после покупки. Для пикапа это могут быть длина кузова и тип кабины. Для семейного внедорожника — второй ряд с раздельными креслами и место для багажа за третьим рядом. Цвет дисков можно подобрать позже.</p>
+<h2>Наличие или заказ</h2>
+<p><strong>Если машина нужна к определённому дню</strong>, посмотрите <a href="https://autopremiumgroup.ru/avto-v-nalichii/" target="_blank" rel="noopener noreferrer">предложения Авто Премиум Групп</a>. Уточните статус конкретного экземпляра. «В наличии», «в пути» и «готов к отгрузке» означают разные возможности для осмотра. Спросите, где стоит автомобиль и когда его смогут показать.</p>
+<p><strong>Если важна редкая комбинация опций</strong>, начните с <a href="https://autopremiumgroup.ru/katalog-avtomobilej/" target="_blank" rel="noopener noreferrer">каталога</a>. В Авто Премиум Групп подбираем автомобили у официальных дилеров в США, Канаде, Европе, Китае и Южной Корее. Возможность поставки проверяем для конкретной версии и даты заказа. Страна марки, рынок комплектации и место покупки могут различаться.</p>
+<h2>Пример запроса на RAM 1500</h2>
+<blockquote>
+<p>Ищу RAM 1500 с двойной кабиной, коротким кузовом, полным приводом и мотором 5.7 V8 HEMI. Хочу коричневый салон. Цвет кузова готов обсудить. Нужен расчёт до Казани с отдельной строкой за зимние колёса. Покажите, пожалуйста, заводской список опций и фотографии второго ряда.</p>
+</blockquote>
+<p>Это учебный запрос по мотивам <a href="https://autopremiumgroup.ru/istoriya-prodazh/ram-1500-limited-longhorn-2026-1158/" target="_blank" rel="noopener noreferrer">проданного RAM 1500 Limited Longhorn 2026</a>. В его карточке можно посмотреть салон Bison Brown и список оборудования. Город доставки в примере условный.</p>
+<h2>Что отправить менеджеру</h2>
+<ul>
+<li><strong>Модель и год.</strong> Если выбор открыт, опишите маршрут, число пассажиров и багаж. Для парковки с ограничением высоты добавьте фактический размер проёма.</li>
+<li><strong>Три обязательных условия.</strong> Например, семь мест, определённый двигатель и камеры кругового обзора. Рядом укажите, чем можно поступиться.</li>
+<li><strong>Город и срок.</strong> Нужна ли машина по вашему адресу или планируете забрать её в Москве? Есть ли дата, к которой она должна быть готова?</li>
+<li><strong>Бюджет на всю задачу.</strong> Отметьте форму покупки, желаемые работы до выдачи и верхнюю границу расходов с доставкой.</li>
+<li><strong>Подтверждения.</strong> Попросите отдельно показать функции, из-за которых выбираете эту версию. Для выдвижных подножек полезнее короткое видео обеих сторон, чем общий снимок салона.</li>
+</ul>
+<h2>Как читать предложение</h2>
+<p>Попросите по каждой позиции указать, установлена ли она на заводе, её добавит центр до выдачи или пока только можно заказать. Так сразу видно, когда нужна проверка по VIN, а когда достаточно согласовать материал и стоимость работы.</p>
+<p>После выбора конкретной машины сверьте предложение с <a href="#purchase">этапами покупки</a>. Для дистанционного осмотра пригодится <a href="#online">план видеозвонка</a>.</p>
+<p><a href="#home">К оглавлению</a></p>
+</article>
+<article id="purchase"><div class="over">Справочник · 02</div><h1>«Безопасная покупка» и цена под ключ</h1>
+<p><strong>За автомобиль можно платить поэтапно.</strong> Например, если вы планируете крупные расходы в разные месяцы, до подписания договора поставки обсудите удобные даты платежей с менеджером. В согласованном графике будет видно, когда и сколько нужно перечислить.</p>
+<h2>Как проходит заказ в Авто Премиум Групп</h2>
+<p>В программе <a href="https://autopremiumgroup.ru/landings/nadejnaya-pokupka/" target="_blank" rel="noopener noreferrer">«Безопасная покупка»</a> мы разделяем поиск и поставку. У каждого этапа свой результат.</p>
+<ol>
+<li><strong>Поиск.</strong> Согласуем модель, комплектацию, цвета, бюджет и сроки. Предлагаем подходящий автомобиль и запрашиваем подтверждение покупателя. По договору поиска вы вносите залог <strong>100 000 ₽</strong>. Если мы не нашли подходящую машину, возвращаем залог. Условия на случай, если вы сами передумаете, уточните в договоре поиска.</li>
+<li><strong>Поставка.</strong> После вашего подтверждения бронируем машину. В договоре поставки указываем конкретный VIN и срок, закрепляем ответственность компании за автомобиль до передачи. Проверьте перечень опций и условия оплаты по этапам.</li>
+<li><strong>Перевозка и оформление.</strong> Организуем отгрузку, международную перевозку и таможенное оформление. Отправляем фото и видео. Согласуйте, как и когда будете получать новости, кто отвечает за доставку после прибытия в Россию.</li>
+<li><strong>Выдача.</strong> Проверяем соответствие заказу, готовим автомобиль и электронный паспорт транспортного средства (ЭПТС). Если вы заказали зимние колёса, плёнку или адаптацию мультимедиа, сверяем работы с согласованным списком. Передаём машину в салоне или организуем доставку.</li>
+</ol>
+<h2>Два способа оплатить поставку</h2>
+<p><strong>Поэтапно.</strong> Вместе определяем график и фиксируем его в договоре поставки. Вам не нужно перечислять всю стоимость в день выбора автомобиля. Для каждой части укажите сумму, валюту, дату или событие, с которым связан платёж, и правило пересчёта в рубли. Число платежей и пропорции зависят от договора.</p>
+<p><strong>Полностью.</strong> Можно внести 100% с фиксацией курса. Уточните в договоре дату фиксации и какие именно суммы она охватывает. В описании программы цена автомобиля указана в валюте, утилизационный сбор — в рублях.</p>
+<p><strong>Если вы заказываете у нас впервые</strong>, для отдельных проектов можно обсудить выкуп автомобиля за счёт компании с депозитом от 2,5% итоговой стоимости по контракту и оплатой автомобиля при получении. Это отдельный сценарий, который стороны согласуют индивидуально. Залог по договору поиска и депозит в этом сценарии относятся к разным условиям.</p>
+<h2>Что должно быть в графике</h2>
+<table>
+<thead>
+<tr>
+<th>Вопрос менеджеру</th>
+<th>Что записать</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Когда нужен следующий платёж?</td>
+<td>Дату либо событие, способ уведомления и срок на перевод</td>
+</tr>
+<tr>
+<td>Сколько подготовить?</td>
+<td>Сумму, валюту и порядок определения курса</td>
+</tr>
+<tr>
+<td>Как учитывается залог за поиск?</td>
+<td>Условия возврата или зачёта именно по вашему договору</td>
+</tr>
+<tr>
+<td>Как проверить остаток?</td>
+<td>Сумму к перечислению по договору поставки, уже проведённые платежи и остаток</td>
+</tr>
+</tbody></table>
+<p>В <a href="#plan">форме проверки графика</a> укажите согласованную сумму и добавьте платежи по одному. Залог за поиск не прибавляется и не вычитается автоматически. Если его уже зачли, используйте сумму к оплате после зачёта. Не вычитайте залог повторно.</p>
+<h2>Какие расходы проверить</h2>
+<table>
+<thead>
+<tr>
+<th>Строка</th>
+<th>Что уточнить</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Автомобиль</td>
+<td>Цена именно этой версии, валюта и дата пересчёта каждого платежа</td>
+</tr>
+<tr>
+<td>Логистика</td>
+<td>Маршрут, погрузка, страхование и последняя точка доставки</td>
+</tr>
+<tr>
+<td>Оформление</td>
+<td>Состав таможенных платежей, утилизационный сбор, оформление документов</td>
+</tr>
+<tr>
+<td>Услуги поставщика</td>
+<td>Включено ли вознаграждение в сумму и в какой момент его оплачивают</td>
+</tr>
+<tr>
+<td>Подготовка</td>
+<td>Шины, диски, адаптация, защита кузова, отдельные материалы и работа</td>
+</tr>
+<tr>
+<td>Уже внесённые деньги</td>
+<td>Как зачтут первый платёж и какой остаток нужно перечислить</td>
+</tr>
+</tbody></table>
+<p><strong>Частая ошибка при сравнении.</strong> В <a href="https://autopremiumgroup.ru/istoriya-prodazh/ram-1500-limited-longhorn-2026-1158/" target="_blank" rel="noopener noreferrer">архивной карточке RAM</a> сумма утилизационного сбора вынесена отдельно и уже учтена в стоимости. Если ещё раз прибавить её к цене автомобиля, результат будет завышен.</p>
+<p><a href="#compare">Офлайн-инструмент</a> сравнивает два предложения в рублях. Отметьте включённые расходы, внесите доплаты и проверьте, где остались вопросы. Приводите валютные цены к одной дате и курсу для сравнения. Фактические расчёты пройдут на условиях договора.</p>
+<p><a href="#handover">Чек-лист при передаче</a> · <a href="#home">К оглавлению</a></p>
+</article>
+<article id="online"><div class="over">Справочник · 03</div><h1>Как купить автомобиль из другого города</h1>
+<p>Для <a href="https://autopremiumgroup.ru/landings/online/" target="_blank" rel="noopener noreferrer">онлайн-покупки в Авто Премиум Групп</a> можно выбрать машину дистанционно, получить фото и видео по ходу поставки и согласовать доставку в свой регион. Формат осмотра зависит от того, находится машина в Москве или ещё у дилера за рубежом.</p>
+<h2>Сценарий видеопоказа</h2>
+<p>Перед звонком отправьте менеджеру три самых важных вопроса. Если вам нужен большой багажник с поднятым третьим рядом, попросите заранее приготовить рулетку.</p>
+<ol>
+<li><strong>Уточните, какую машину показывают.</strong> Сверьте VIN с предложением в личной переписке. Проверьте модельный год, цвет кузова и салона.</li>
+<li><strong>Попросите обойти автомобиль по кругу.</strong> При хорошем освещении посмотрите кромки дверей, бамперы, диски и стёкла. У пикапа попросите открыть борт и показать грузовую платформу.</li>
+<li><strong>Проверьте салон в движении.</strong> Как откидывается кресло? Можно ли попасть на третий ряд с детским креслом на втором? Какой проём остаётся при открытой двери?</li>
+<li><strong>Посмотрите на экран после запуска.</strong> Попросите показать пробег с единицами измерения, доступные языки, камеры и нужные вам настройки. Уточните, что можно адаптировать на этой версии.</li>
+<li><strong>Сохраните короткий итог.</strong> Запишите, что видели вживую, что подтверждено спецификацией, какие кадры или документы ещё ждёте. По фотографии салона трудно проверить работоспособность функции.</li>
+</ol>
+<h2>Как платить при дистанционном заказе</h2>
+<p>В <a href="https://autopremiumgroup.ru/landings/online/" target="_blank" rel="noopener noreferrer">программе «Полный онлайн»</a> залог 100 000 ₽ относится к договору поиска. После подтверждения автомобиля по договору поставки доступны поэтапные платежи по согласованному графику или полная оплата с фиксацией курса. Попросите прислать график вместе с договором и <a href="#purchase">сверьте состав цены</a>.</p>
+<h2>Если машину доставляют до дома</h2>
+<p>Согласуйте адрес и возможность подъезда автовоза или эвакуатора. Заранее узнайте, кто и в какое время передаст ключи, где будут лежать второй комплект колёс и снятые детали. Попросите фотографии перед последней погрузкой. На выдаче сравните состояние с ними.</p>
+<p>Если хотите забрать автомобиль лично, можно договориться о встрече в аэропорту или на вокзале и <a href="https://autopremiumgroup.ru/uslugi/" target="_blank" rel="noopener noreferrer">трансфере до салона</a>. Сообщите номер рейса или поезда, число пассажиров и количество багажа в личной переписке.</p>
+<p><a href="#handover">Что сверить при получении</a> · <a href="#home">К оглавлению</a></p>
+</article>
+<article id="eco"><div class="over">Справочник · 04</div><h1>Автомобили до 160 л. с. Как выбрать версию</h1>
+<p>В <a href="https://autopremiumgroup.ru/landings/vygodno/" target="_blank" rel="noopener noreferrer">программе Авто Премиум Групп</a> есть новые автомобили разных классов, от городских кроссоверов до европейских премиальных моделей. Запрос «до 160 л. с.» часто связан с желанием заранее понять сумму утилизационного сбора. Для расчёта важно установить, какая именно модификация перед вами.</p>
+<h2>Три примера из программы</h2>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Пример версии</th>
+<th>Что проверить у конкретной машины</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chevrolet Trailblazer</td>
+<td>1,2 л, 137 л. с. или 1,3 л, 155 л. с.</td>
+<td>Какой двигатель указан в документах, какой привод и набор опций</td>
+</tr>
+<tr>
+<td>BMW X1</td>
+<td>Дизель 2,0 л, 150 л. с.</td>
+<td>Рынок поставки, год выпуска и спецификацию двигателя</td>
+</tr>
+<tr>
+<td>Audi Q3</td>
+<td>Варианты на 150 л. с. с бензиновым или дизельным двигателем</td>
+<td>Вид топлива, точную версию и итоговую цену в одном городе выдачи</td>
+</tr>
+</tbody></table>
+<p>Это примеры для подбора. По одной модели могут встречаться и более мощные версии. Список поставок и наличие уточняют на дату запроса.</p>
+<h2>Что запросить до бронирования</h2>
+<ol>
+<li>Спецификацию с годом выпуска, типом силовой установки, объёмом и мощностью. Для гибрида попросите указать данные, на которых основан расчёт.</li>
+<li>Расчёт с учётом того, кто ввозит автомобиль и для какой цели. Попросите отдельно назвать применённую ставку, дату расчёта и условия, при которых она меняется.</li>
+<li>Итог с перевозкой, оформлением и выдачей. Если сбор уже входит в сумму, отметьте его как включённый.</li>
+<li>Вторую смету на альтернативную версию с теми же обязательными опциями и местом передачи.</li>
+</ol>
+<p><strong>Вопрос менеджеру.</strong> «Покажите на одной странице, сколько я заплачу за каждую версию до получения ключей. На какие документы вы опираетесь при расчёте сбора и что изменится, если дата оформления сдвинется?»</p>
+<p>Одна цифра в названии программы не гарантирует размер платежа. Условия нужно проверять для конкретного ввоза. <a href="#compare">Сравнение смет</a> складывает уже рассчитанные суммы и не определяет ставку.</p>
+<p><a href="#home">К оглавлению</a></p>
+</article>
+<article id="business"><div class="over">Справочник · 05</div><h1>Покупка на компанию и лизинг</h1>
+<p>Авто Премиум Групп работает с компаниями, которым нужен автомобиль в наличии или под заказ. В <a href="https://autopremiumgroup.ru/landings/leasing/" target="_blank" rel="noopener noreferrer">программе «Бизнес Класс»</a> можно обсудить прямую покупку с выделенным НДС и предложение через лизинговую компанию.</p>
+<h2>Два предложения на один автомобиль</h2>
+<p>Сначала зафиксируйте комплектацию, дату поставки и набор работ до выдачи. Если в одной смете есть зимние колёса, страховка и доставка до филиала, перенесите эти строки в обе колонки. Сравнить разные условия финансирования одной и той же машины будет проще.</p>
+<table>
+<thead>
+<tr>
+<th>Что запросить</th>
+<th>Прямая покупка</th>
+<th>Лизинг</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>До получения ключей</td>
+<td>Даты платежей, цену с выделенным НДС и первичные документы</td>
+<td>Аванс, комиссии, дату первого платежа и начало действия графика</td>
+</tr>
+<tr>
+<td>В течение срока</td>
+<td>Отдельную смету на согласованные услуги</td>
+<td>Все платежи по датам, условия изменения графика и обязательные услуги</td>
+</tr>
+<tr>
+<td>В конце срока</td>
+<td>Какие расходы включены в поставку и какие останутся у владельца</td>
+<td>Условия и сумму выкупа, порядок возврата или досрочного завершения</td>
+</tr>
+<tr>
+<td>По доработкам</td>
+<td>Какие работы войдут в заказ и кто их оформит</td>
+<td>Какие доработки нужно согласовать с лизингодателем и как это сделать</td>
+</tr>
+</tbody></table>
+<h2>Проверьте сумму по графику</h2>
+<p>Попросите перечислить все платежи за выбранный период. Уточните, входят ли аванс и выкуп в указанное «итого». В отдельную строку вынесите обязательные расходы за пределами графика. Меньший платёж в месяц иногда объясняется большим авансом или другой выкупной суммой.</p>
+<p>Передайте договоры и графики бухгалтеру компании. Налоговые последствия зависят от обстоятельств сделки. Для решения важны и общая сумма, и даты, когда деньги понадобятся бизнесу.</p>
+<p>Офлайн-калькулятор справочника предназначен для сравнения <strong>состава поставки</strong>. Для анализа финансирования используйте полный график лизинговой компании.</p>
+<p><a href="#order">Подготовить запрос на автомобиль</a> · <a href="#home">К оглавлению</a></p>
+</article>
+<article id="detail"><div class="over">Справочник · 06</div><h1>Как составить заказ на детейлинг премиального автомобиля</h1>
+<p>В Авто Премиум Детейлинг можно приехать на своей машине или согласовать работы, пока автомобиль ещё едет в Россию. На первом разговоре полезно описать обычную неделю за рулём. Для пикапа на гравийных дорогах, семейного внедорожника на трассе и тёмного купе с пробегом список работ будет разным.</p>
+<h2>Где ездите и что хотите изменить</h2>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Что обсудить с мастером</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Часто езжу по трассе</td>
+<td><a href="https://apd.moscow/uslugi/oklejka-poliuretanovoj-plyonkoj-ppf/" target="_blank" rel="noopener noreferrer">Оклейку полиуретаном</a> капота, бампера, крыльев, зеркал и полосы над стеклом. Отдельно уточнить защиту лобового стекла</td>
+</tr>
+<tr>
+<td>Хочу матовый кузов</td>
+<td>Образец на своём цвете при дневном свете, список деталей, кромки, накладки и участки, которые останутся глянцевыми</td>
+</tr>
+<tr>
+<td>Слышно шины на скорости</td>
+<td><a href="https://apd.moscow/uslugi/shumoizolyaciya/" target="_blank" rel="noopener noreferrer">Шумоизоляцию</a> арок, пола или всего салона. Указать, с какого места и на каком покрытии слышен гул</td>
+</tr>
+<tr>
+<td>Купил машину с пробегом</td>
+<td>Осмотр старой плёнки и лака, удаление следов клея, пробную полировку, восстановление кожи или химчистку</td>
+</tr>
+<tr>
+<td>Привёз машину из США</td>
+<td><a href="https://apd.moscow/uslugi/doosnashenie-avtomobilya/" target="_blank" rel="noopener noreferrer">Адаптацию мультимедиа</a>, единицы измерения, радиочастоты и доступные языки конкретной системы</td>
+</tr>
+<tr>
+<td>Хочу упростить посадку и погрузку</td>
+<td>Совместимость подножек, доводчиков, фаркопа и другого оборудования с выбранной комплектацией</td>
+</tr>
+</tbody></table>
+<p>В центре также занимаемся детейлинг-мойкой, керамическими покрытиями, удалением вмятин без окраски, тонировкой, реставрацией и перешивом салона. Список услуг и доступные сочетания можно посмотреть в <a href="https://apd.moscow/calculator/" target="_blank" rel="noopener noreferrer">калькуляторе APD</a>.</p>
+<h2>Что значит «оклеить полностью»</h2>
+<p>На <a href="https://apd.moscow/portfolio/oklejka-plenkoj-i-detejling-chevrolet-tahoe-high-country/" target="_blank" rel="noopener noreferrer">Chevrolet Tahoe High Country</a> мастера закрыли даже чёрные пластиковые элементы. Решётку радиатора оставили за рамками оклейки. На фары нанесли глянцевую плёнку, хотя кузов сделали матовым. Поэтому просите список по деталям.</p>
+<ul>
+<li><strong>До работы</strong> согласуйте состояние лака, подготовку поверхности, раскрой, места стыков и детали, которые потребуется снять.</li>
+<li><strong>В смете</strong> разделите материал для кузова, оптики и стекла. Запишите марку, серию и толщину, где это применимо. Уточните замену одноразового крепежа.</li>
+<li><strong>При выдаче</strong> посмотрите на стыки, проверьте работу снятых элементов и получите рекомендации по первой мойке. Разделите гарантию на материал и обязательства центра по монтажу.</li>
+</ul>
+<h2>Если нет времени приезжать</h2>
+<p>В Москве и Московской области можно согласовать <a href="https://apd.moscow/uslugi/dostavka-avto/" target="_blank" rel="noopener noreferrer">перевозку на эвакуаторе</a> в центр и обратно. Укажите адрес, условия въезда и удобное время. До погрузки договоритесь, как зафиксировать состояние машины и кто будет подтверждать дополнительные работы.</p>
+<p><a href="#projects">Проекты с фотографиями</a> · <a href="#handover">Приёмка после работ</a> · <a href="#home">К оглавлению</a></p>
+</article>
+<article id="projects"><div class="over">Справочник · 07</div><h1>Восемь автомобилей и решения их владельцев</h1>
+<p>У первых двух автомобилей история продажи на сайте Авто Премиум Групп ведёт прямо к фотоматериалам Авто Премиум Детейлинг. Можно сопоставить исходную комплектацию с результатом работы мастеров. У остальных примеров указано, какой этап они иллюстрируют.</p>
+<h2>Cadillac Escalade Sport Platinum ESV · к зиме на R22</h2>
+<p>Семиместный Escalade 2025 года с мотором 6.2 V8 приехал в цвете Deep Sea Metallic с салоном Jet Black. На кузове сделали матовую поверхность с помощью полиуретана Spectroll Premium Matte 210 мкм. На фары и панорамную крышу нанесли глянцевый материал 215 мкм. Под новый комплект кованых дисков R22 подобрали зимние шины Michelin и установили датчики давления.</p>
+<p><strong>Что взять из проекта.</strong> Если заказываете колёса к выдаче, сразу уточните, кто подберёт датчики и проверит показания на приборной панели.</p>
+<p><a href="https://autopremiumgroup.ru/istoriya-prodazh/cadillac-escalade-sport-platinum-esv-2025-995/" target="_blank" rel="noopener noreferrer">Карточка APG</a> · <a href="https://apd.moscow/portfolio/cadillac-escalade-sport-platinum-esv/" target="_blank" rel="noopener noreferrer">Работы APD</a></p>
+<h2>Chevrolet Tahoe High Country · границы матовой оклейки</h2>
+<p>Для Tahoe 2025 года цвета Sterling Gray выбрали матовую оклейку, антихром и кованые диски. Чтобы спрятать края материала, мастера сняли часть наружных элементов и при сборке заменили одноразовый крепёж. На колёсных арках выполнили трёхслойную шумоизоляцию. На двери установили доводчики.</p>
+<p><strong>Что взять из проекта.</strong> Попросите показать крупным планом, где заканчивается матовая плёнка и как она подходит к глянцевым деталям. При выдаче проверьте каждую дверь отдельно.</p>
+<p><a href="https://autopremiumgroup.ru/istoriya-prodazh/chevrolet-tahoe-high-country-2025-992/" target="_blank" rel="noopener noreferrer">Карточка APG</a> · <a href="https://apd.moscow/portfolio/oklejka-plenkoj-i-detejling-chevrolet-tahoe-high-country/" target="_blank" rel="noopener noreferrer">Работы APD</a></p>
+<h2>Ford F-150 Raptor · гравий и российское радио</h2>
+<p>На этом пикапе команда APD защитила переднюю часть кузова, фары, зеркала и полосу крыши над стеклом. Для лобового стекла подобрали отдельный материал. Вместе с переводом меню настроили километры, градусы Цельсия и российскую сетку FM. После этого приёмник можно настроить, например, на 100,2 МГц.</p>
+<p><strong>Что взять из проекта.</strong> Запишите любимую радиостанцию и попросите показать её на экране. Перевод меню и настройка частот — разные пункты заказа.</p>
+<p><a href="https://apd.moscow/portfolio/ford-f-150-raptor/" target="_blank" rel="noopener noreferrer">Фотографии и перечень работ на Raptor</a></p>
+<h2>Jeep Wrangler Rubicon X · доступ к лебёдке</h2>
+<p>Крюк лебёдки находится за передним номером. Чтобы добраться до него без инструмента, мастера установили откидную рамку. На капоте сохранили виниловые надписи Rubicon под прозрачным полиуретаном. Для поездок по трассе добавили шумоизоляцию и защитили лобовое стекло.</p>
+<p><strong>Что взять из проекта.</strong> Покажите мастеру, каким оборудованием пользуетесь на выезде и к чему нужен быстрый доступ. Заранее отметьте графику, которую хотите сохранить.</p>
+<p><a href="https://apd.moscow/portfolio/jeep-wrangler-rubicon-x/" target="_blank" rel="noopener noreferrer">Фотографии Wrangler</a></p>
+<h2>Dodge Charger 2026 · четыре слоя в дверях купе</h2>
+<p>В салоне Charger и на колёсных арках применили по три слоя материалов, в дверях — четыре. Заодно установили доводчики длинных дверей купе. Кузов и панорамную крышу закрыли прозрачным полиуретаном, отдельные элементы выделили рисунком под карбон. Для лобового стекла использовали отдельную защитную плёнку.</p>
+<p><strong>Что взять из проекта.</strong> Попросите фотографии до установки обивки. После сборки проверьте стеклоподъёмники и работу замков с обеих сторон.</p>
+<p><a href="https://apd.moscow/portfolio/dodge-charger-2026/" target="_blank" rel="noopener noreferrer">Фотографии Charger в процессе работ</a></p>
+<h2>RAM 1500 Limited Longhorn · какую машину искать</h2>
+<p>В архиве APG есть пикап 2026 года с мотором 5.7 V8 HEMI, полным приводом, двойной кабиной и короткой платформой. Сочетание кузова Ivory White и салона Bison Brown удобно показать менеджеру как ориентир.</p>
+<p><strong>Что взять из проекта.</strong> Отправьте ссылку на проданную машину и отметьте только обязательные опции. Новый расчёт нужен даже для похожего экземпляра.</p>
+<p><a href="https://autopremiumgroup.ru/istoriya-prodazh/ram-1500-limited-longhorn-2026-1158/" target="_blank" rel="noopener noreferrer">Параметры и опции проданного RAM</a></p>
+<h2>Dodge Challenger R/T Scat Pack Widebody · широкие арки</h2>
+<p>На Challenger выполнили подготовительную полировку и частично разобрали кузов, чтобы завести материал за кромки. Для оклейки выбрали полиуретан SkinCars Platinum Pro толщиной 210 мкм. При обратной сборке поставили новые одноразовые крепления.</p>
+<p><strong>Что взять из проекта.</strong> Уточните, как мастер планирует оклеить расширители арок и что войдёт в стоимость подготовки. Осмотрите эти участки с уровня колеса, где хорошо видны нижние кромки.</p>
+<p><a href="https://apd.moscow/portfolio/oklejka-plenkoj-i-detejling-dodge-challenger-rt-scat-pack-widebody/" target="_blank" rel="noopener noreferrer">Проект Challenger Widebody</a></p>
+<h2>Porsche Cayenne · восстановление чёрного кузова</h2>
+<p>На чёрном Cayenne остались потёртости и следы моек. Мастера APD удалили старое защитное покрытие с передней части, очистили поверхность от клея, выполнили многоэтапную полировку и подготовили кузов под новую плёнку.</p>
+<p><strong>Что взять из проекта.</strong> Сравнивая стоимость оклейки нового автомобиля и машины с пробегом, выделите в смете демонтаж старой защиты и восстановление лака.</p>
+<p><a href="https://apd.moscow/portfolio/detejling-porsche-cayenne/" target="_blank" rel="noopener noreferrer">Проект Porsche Cayenne</a></p>
+<p><a href="https://autopremiumgroup.ru/istoriya-prodazh/" target="_blank" rel="noopener noreferrer">История продаж APG</a> · <a href="https://apd.moscow/portfolio/" target="_blank" rel="noopener noreferrer">Портфолио APD</a> · <a href="#home">К оглавлению</a></p>
+</article>
+<article id="handover"><div class="over">Справочник · 08</div><h1>Два чек-листа для приёмки</h1>
+<p>Отметьте то, что уже проверили. Сохраните результат через «Печать / PDF». Отмечайте только те пункты, которые относятся к вашему заказу. Возьмите согласованную спецификацию автомобиля, перечень дополнительных работ и фотографии перед отправкой.</p>
+<h2>1. Получение машины</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Сверил VIN на автомобиле, в договоре и документах на машину.</li>
+<li><input disabled="" type="checkbox"> Проверил комплектацию, цвет, салон и дополнительные опции по списку.</li>
+<li><input disabled="" type="checkbox"> Осмотрел кузов при хорошем свете, в том числе крышу, кромки дверей, оптику и диски. Сравнил с фотографиями до погрузки.</li>
+<li><input disabled="" type="checkbox"> Сверил показание одометра и единицы измерения. Уточнил значение предупреждений на панели.</li>
+<li><input disabled="" type="checkbox"> Вместе с менеджером проверил камеры, климат, регулировки кресел, электроприводы и мультимедиа.</li>
+<li><input disabled="" type="checkbox"> Пересчитал ключи, колёса, аксессуары и другие предметы по согласованному перечню.</li>
+<li><input disabled="" type="checkbox"> Получил предусмотренные договором документы и сведения об ЭПТС. Знаю, к кому обращаться с вопросами по ним.</li>
+<li><input disabled="" type="checkbox"> Сверил платежи с итоговой сметой. Зафиксировал замечания, дату и контакт для решения открытых вопросов.</li>
+</ul>
+<h2>2. После детейлинга и дооснащения</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Сверил по деталям оклейку, фактуру и участки, которые оставили открытыми.</li>
+<li><input disabled="" type="checkbox"> Посмотрел на края плёнки вокруг ручек, эмблем, фар и накладок. Обсудил с мастером участки, которые нужно проверить повторно.</li>
+<li><input disabled="" type="checkbox"> Уточнил, какие элементы снимали. Проверил зазоры, крепления и работу камер и датчиков, которых касались при разборке.</li>
+<li><input disabled="" type="checkbox"> Открыл и закрыл все двери, проверил доводчики, стеклоподъёмники и подножки, если их устанавливали.</li>
+<li><input disabled="" type="checkbox"> Проверил язык интерфейса, единицы измерения и настройку местных радиостанций, если заказывал адаптацию.</li>
+<li><input disabled="" type="checkbox"> Проверил комплект колёс, показания датчиков и возврат снятых деталей по договорённости.</li>
+<li><input disabled="" type="checkbox"> Получил рекомендации по уходу и первой мойке. Уточнил дату контрольного осмотра, если он предусмотрен.</li>
+<li><input disabled="" type="checkbox"> Разобрался, какие условия относятся к работе центра, а какие к материалу. Сохранил документы и контакты.</li>
+</ul>
+<p><strong>Как описать замечание.</strong> Укажите деталь, сторону, что заметили и при каких условиях. Добавьте общий план и крупный кадр. Пример записи — «Передняя правая дверь, под ручкой виден край плёнки. Согласовали осмотр с мастером в субботу».</p>
+<p><a href="#contacts">Контакты команд</a> · <a href="#home">К оглавлению</a></p>
+</article>
+<article id="contacts"><div class="over">Справочник · 09</div><h1>Авто Премиум Групп и Авто Премиум Детейлинг в Москве</h1>
+<p>Салон и детейлинг-центр находятся по одному адресу — <strong>Москва, Боровское шоссе, дом 6, корпус 4, 6-й этаж</strong>. Если едете на машине, въезд зависит от цели визита.</p>
+<h2>Авто Премиум Групп · Auto Premium Group</h2>
+<p>С 2008 года компания занимается поставками автомобилей. Основатель — Дмитрий Брум. К нам обращаются за американскими пикапами, большими внедорожниками, спортивными автомобилями, семейными минивэнами и другими моделями. Подберём автомобиль под задачу, покажем доступные варианты и согласуем состав поставки.</p>
+<p>Если вы из другого города, можно провести онлайн-показ, согласовать доставку по адресу или договориться о встрече в аэропорту или на вокзале. Если автомобиль нужен компании, укажите, хотите ли вы обсудить прямую покупку с НДС или лизинг.</p>
+<ul>
+<li><strong>По вопросам покупки</strong> — 8 800 500-08-01, +7 495 677-98-01, <a href="mailto:sales@autopremiumgroup.ru">sales@autopremiumgroup.ru</a>.</li>
+<li><strong>На автомобиле</strong> — парковочные места APG на 5-м этаже. Затем поднимитесь на 6-й этаж.</li>
+<li><a href="https://autopremiumgroup.ru/o-kompanii/" target="_blank" rel="noopener noreferrer">О компании</a> · <a href="https://autopremiumgroup.ru/kontakty/" target="_blank" rel="noopener noreferrer">Контакты и часы работы салона</a> · <a href="https://autopremiumgroup.ru/uslugi/" target="_blank" rel="noopener noreferrer">Услуги и трансфер</a></li>
+</ul>
+<h2>Авто Премиум Детейлинг · Auto Premium Detailing</h2>
+<p>В центре есть отдельные зоны для разных работ и специальное освещение для осмотра кузова. Здесь можно согласовать защиту нового автомобиля, восстановление поверхностей машины с пробегом или дооснащение. Работаем с разными марками. Особое направление — американские автомобили, в том числе Cadillac, Chevrolet, Dodge, Ford и Jeep.</p>
+<p>На консультации полезны модель, год выпуска, общий вид машины и крупные планы деталей, которые вас беспокоят. Обсудите желаемый результат, материалы, сроки и смету. При необходимости согласуйте забор автомобиля и обратную доставку.</p>
+<ul>
+<li><strong>По вопросам детейлинга</strong> — 8 800 600-92-92.</li>
+<li><strong>На автомобиле</strong> — заезд сразу на 6-й этаж.</li>
+<li><a href="https://apd.moscow/" target="_blank" rel="noopener noreferrer">Сайт центра</a> · <a href="https://apd.moscow/calculator/" target="_blank" rel="noopener noreferrer">Расчёт стоимости</a> · <a href="https://apd.moscow/contacts/" target="_blank" rel="noopener noreferrer">Контакты и часы работы</a> · <a href="https://apd.moscow/publications/" target="_blank" rel="noopener noreferrer">Гид по уходу</a></li>
+</ul>
+<p>Не публикуйте личные данные, VIN и документы в обсуждениях на GitHub. Индивидуальные вопросы лучше направлять команде через её контакты.</p>
+<p><a href="#home">К оглавлению</a></p>
+</article>
+<article id="feedback"><div class="over">О проекте · ·</div><h1>Как уточнить справочник</h1>
+<p>Заметили неточность или хотите добавить вопрос к чек-листу? Откройте <a href="https://github.com/bloodyslough/apg-auto-guide/issues" target="_blank" rel="noopener noreferrer">Issue в репозитории</a> и укажите главу, фрагмент, предлагаемую правку и ссылку на открытый источник. Для информации, которая меняется со временем, добавьте дату проверки.</p>
+<p>Для нового примера опишите задачу владельца, конкретную комплектацию, выполненную работу и способ проверить результат. Когда речь идёт об одной машине в двух источниках, нужна прямая связь между материалами. Совпадения марки, модели или цвета для этого недостаточно.</p>
+<p>Не добавляйте VIN, регистрационные номера, номера заказов, переписку, договоры, фото людей, контакты клиентов и платёжные данные. Для вопросов о личном заказе используйте <a href="#contacts">контакты салона и центра</a>.</p>
+<p>Основной текст хранится в Markdown. При обновлении главы проверьте относительные ссылки и синхронизируйте автономную версию <code>guide.html</code>. В примерах расчётов используйте условные суммы. Сравнение должно оставаться недоступным при неполных или ошибочных данных.</p>
+</article>
+
+<article id="compare"><div class="over">Инструменты · 01</div><h1>Сравнение двух смет</h1>
+<p>Укажите цены в целых рублях на одну дату и до одного адреса. В первой строке поставьте цену из предложения. По каждой дополнительной статье уточните, включена ли она в эту цену. Если услуга не нужна, выберите «Не требуется».</p>
+<div class="actions"><button id="demo" class="primary">Учебный пример</button><button id="clear">Очистить сметы</button><a class="action" href="#plan">Проверить график →</a></div>
+<p class="pill" id="example" hidden>Суммы условные. Пример показывает, как доставка меняет разницу в цене.</p>
+<div class="result" id="diff" aria-live="polite"></div><div class="twin" id="quotes"></div>
+<p class="muted" style="margin-top:18px">Здесь сравнивается полная стоимость поставки. Первый взнос не добавляйте отдельной строкой, если он входит в стоимость. Сервис не определяет ставки сборов, не пересчитывает валюту и не учитывает стоимость финансирования.</p>
+<div class="actions"><a href="#purchase" class="action">Состав цены</a><button onclick="window.scrollTo(0,0)">К итогу ↑</button></div></article>
+<article id="plan"><div class="over">Инструменты · 02</div><h1>График платежей</h1>
+<p>На этапе поиска в Авто Премиум Групп вносят залог <b>100 000 ₽</b>. После выбора автомобиля вы можете оплатить поставку частями по согласованному графику или сразу полностью с фиксацией курса. <a href="#purchase">Как работают договоры</a></p>
+<p class="pill">Залог по договору поиска учитывайте строго по документам. Здесь он не добавляется и не вычитается автоматически.</p>
+<p>Перенесите общую сумму платежей по договору поставки и все строки графика, включая уже оплаченные. Введите суммы в целых рублях, приведённые к одному курсу. Для полной оплаты достаточно одной строки.</p>
+<label class="amount">Сумма по графику, ₽<input id="total" type="text" inputmode="numeric" placeholder="Например, 8 000 000" autocomplete="off"></label>
+<h2>Когда и сколько платить</h2><p class="muted">Укажите дату или условие платежа, сумму и факт оплаты. Не вводите номера договоров и банковские реквизиты.</p>
+<div id="payments"></div><div class="actions"><button id="add" class="primary">+ Ещё платёж</button><button id="clearPlan">Очистить график</button></div><div class="result" id="balance" aria-live="polite"></div><p class="muted">При изменении курса повторите расчёт. Эта проверка помогает найти пропуск или повтор в графике. Условия и сроки сверяйте с договором.</p></article>
+<div class="next"></div><div class="small">Авто Премиум Групп × Авто Премиум Детейлинг · 17.12.2026<br>Всё работает на вашем устройстве. После перезагрузки записи сбрасываются. Сохраните нужный раздел через «Печать / PDF».</div>
+</main></div>
+<script>
+'use strict';
+const q=selector=>document.querySelector(selector);
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+function rub(x,allowZero=false){
+ const v=x.value.trim();
+ const valid=/^(?:[0-9]+|[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+)$/.test(v);
+ const n=valid?Number(v.replace(/\s/g,'')):NaN;
+ const ok=Number.isSafeInteger(n)&&n<=999999999999&&(n>0||allowZero&&n===0);
+ x.setAttribute('aria-invalid',String(!!v&&!ok));
+ return ok?n:null;
+}
+function result(node,title,detail){
+ const lead=document.createElement('strong');lead.textContent=title;
+ node.replaceChildren(lead,document.createTextNode(detail));
+}
+const fields=['Цена из предложения','Международная перевозка','Таможенные платежи без утильсбора','Утилизационный сбор','Оформление документов','Услуги поставщика','Доставка по России','Подготовка и дооснащение','Другие расходы'];
+const variants=['А','Б'];
+function makeOffer(name){
+ const card=document.createElement('div');card.className='box';
+ card.innerHTML='<h2>Вариант '+name+'</h2>';
+ const rows=fields.map((field,i)=>{
+  const div=document.createElement('div');div.className='field';
+  const uid='input-'+name+i;
+  const amount=document.createElement('input');amount.type='text';amount.inputMode='numeric';amount.id=uid;amount.autocomplete='off';amount.placeholder='Сумма, ₽';amount.setAttribute('aria-label',name+' · '+field+', ₽');
+  const label=document.createElement('label');label.textContent=field;div.append(label);
+  let sel;
+  if(i){
+   sel=document.createElement('select');sel.id='s-'+uid;label.htmlFor=sel.id;sel.setAttribute('aria-label',name+' · '+field);
+   for(const [text,value] of [['Уточнить','unknown'],['Включено в цену','included'],['Доплата','extra'],['Не требуется','skip']])sel.add(new Option(text,value));
+   div.append(sel);amount.disabled=true;
+  }else label.htmlFor=uid;
+  div.append(amount);card.append(div);return {sel,amount,field};
+ });
+ const subtotal=document.createElement('div');subtotal.className='pill';subtotal.style.marginTop='16px';card.append(subtotal);q('#quotes').append(card);
+ return {rows,subtotal};
+}
+const offers=variants.map(makeOffer);
+function compute(offer){
+ let sum=0;const missing=[];
+ for(const {sel,amount,field} of offer.rows){
+  amount.disabled=!!sel&&sel.value!=='extra';
+  if(sel&&sel.value==='unknown'){missing.push(field);continue}
+  if(amount.disabled)continue;
+  const n=rub(amount);
+  if(n===null)missing.push(field);else sum+=n;
+ }
+ offer.subtotal.textContent=missing.length?'Уточните · '+missing.join(', '):'Итого · '+money(sum);
+ offer.subtotal.classList.toggle('warn',!!missing.length);
+ return missing.length?null:sum;
+}
+function compare(){
+ const [a,b]=offers.map(compute);
+ if(a===null||b===null){result(q('#diff'),'Сметы пока неполные','Выберите статус каждой строки. Для цены и доплат нужны положительные суммы в целых рублях до 12 цифр.');return}
+ result(q('#diff'),a===b?'Суммы совпадают':'Вариант '+(a<b?'А':'Б')+' дешевле на '+money(Math.abs(a-b)),'А · '+money(a)+'   /   Б · '+money(b)+'   ·   Сверьте комплектацию и объём работ.');
+}
+function fill(demo){
+ const vals=[[7800000,'included','included','included','included','included',160000,140000,'skip'],[7950000,'included','included','included','included','included','included',70000,'skip']];
+ offers.forEach((v,j)=>v.rows.forEach(({amount,sel},i)=>{
+  const data=demo?vals[j][i]:'unknown';
+  if(sel)sel.value=typeof data==='number'?'extra':data;
+  amount.value=typeof data==='number'?data.toLocaleString('ru-RU'):'';
+ }));
+ q('#example').hidden=!demo;compare();
+}
+function changed(el){return !!el.value&&el.value!=='unknown'}
+function replaceQuotes(demo){
+ if([...q('#quotes').querySelectorAll('input,select')].some(changed)&&!confirm('Заменить текущие значения обеих смет?'))return;
+ fill(demo);
+}
+q('#demo').onclick=()=>replaceQuotes(true);q('#clear').onclick=()=>replaceQuotes(false);
+q('#quotes').oninput=compare;q('#quotes').onchange=compare;compare();
+const payments=q('#payments');
+function addPayment(){
+ const row=document.createElement('div');row.className='planrow';
+ row.innerHTML='<input type="text" maxlength="60" placeholder="Дата или условие" aria-label="Дата или условие" autocomplete="off"><input type="text" placeholder="Сумма, ₽" aria-label="Сумма платежа, ₽" inputmode="numeric" autocomplete="off"><label><input type="checkbox">Оплачен</label><button aria-label="Удалить платёж">×</button>';
+ row.querySelector('button').onclick=()=>{row.remove();if(!payments.children.length)addPayment();schedule()};
+ payments.append(row);schedule();return row;
+}
+function schedule(){
+ const total=rub(q('#total'));let planned=0,paid=0,unknown=false;
+ for(const row of payments.children){
+  const [event,amount,done]=row.querySelectorAll('input');
+  const n=rub(amount);
+  if(!event.value.trim()||n===null)unknown=true;
+  if(n!==null){planned+=n;if(done.checked)paid+=n}
+ }
+ const out=q('#balance');
+ if(total===null||unknown)return result(out,'Заполните график','Укажите общую сумму, дату или условие и сумму каждого платежа. Используйте положительные целые рубли до 12 цифр.');
+ if(total!==planned)return result(out,planned>total?'Превышение на '+money(planned-total):'В графике не хватает '+money(total-planned),'Сумма строк · '+money(planned)+'   /   По договору · '+money(total)+'. Проверьте пропуски и повторы.');
+ result(out,paid===total?'Все платежи отмечены как оплаченные':'Осталось оплатить '+money(total-paid),'График сходится. Оплачено '+money(paid)+' из '+money(total)+'.');
+}
+q('#add').onclick=()=>addPayment().querySelector('input').focus();q('#total').oninput=schedule;payments.oninput=schedule;payments.onchange=schedule;
+q('#clearPlan').onclick=()=>{if(!confirm('Очистить весь график?'))return;q('#total').value='';payments.replaceChildren();addPayment()};
+addPayment();
+const checks=[...q('#handover').querySelectorAll('input')];
+for(const el of checks){el.disabled=false;const parent=el.parentElement;const l=document.createElement('label');l.append(...parent.childNodes);parent.append(l)}
+const status=document.createElement('p');status.className='pill';status.setAttribute('aria-live','polite');q('#handover h2').before(status);
+function progress(){status.textContent='Отмечено '+checks.filter(el=>el.checked).length+' из '+checks.length+' пунктов'}
+q('#handover').onchange=progress;progress();
+const links=[...document.querySelectorAll('nav a')];
+function show(){
+ const idx=Math.max(0,links.findIndex(a=>a.hash===location.hash));const id=links[idx].hash.slice(1);
+ for(const a of document.querySelectorAll('article'))a.classList.toggle('on',a.id===id);
+ links.forEach((a,i)=>{a.classList.toggle('active',i===idx);if(i===idx)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ q('#chapter').value=id;
+ const next=q('.next');next.replaceChildren();
+ for(const delta of [-1,1]){
+  const other=links[(idx+links.length+delta)%links.length];const a=document.createElement('a');a.href=other.hash;
+  a.textContent=(delta<0?'← ':'')+other.lastChild.textContent+(delta>0?' →':'');next.append(a);
+ }
+ document.title=q('article.on h1').textContent+' · APG × APD';window.scrollTo(0,0);
+}
+q('#chapter').onchange=e=>location.hash=e.target.value;
+window.addEventListener('hashchange',show);show();
+
+</script></body></html>
